@@ -5,7 +5,7 @@
 \title{ggplot2 color scale using the Perisphere palette}
 \usage{
 scale_color_peripal(
-  n,
+  n = NULL,
   gradient = FALSE,
   midpoint = NULL,
   palette = NULL,
@@ -16,22 +16,11 @@ scale_color_peripal(
 )
 }
 \arguments{
-\item{n}{For the discrete path: number of colors to return, or a color
-name (e.g. \code{"teal"}) to return a single hex code. For
-\code{gradient = TRUE}: an integer index (1–7) or color name selecting the
-anchor color from the default palette (or \code{palette} if supplied).
-For named gradient presets \code{n} is ignored and may be omitted.
-
-Default palette positions and names:
-\tabular{rll}{
-1 \tab firebrick  \tab \verb{#B22222} \cr
-2 \tab darkorange \tab \verb{#E07B00} \cr
-3 \tab yellow     \tab \verb{#F5D67A} \cr
-4 \tab teal       \tab \verb{#37BEB3} (Perisphere logo) \cr
-5 \tab lightblue  \tab \verb{#00CEFF} (Perisphere logo) \cr
-6 \tab darkblue   \tab \verb{#006FBE} (Perisphere logo) \cr
-7 \tab purple     \tab \verb{#912583} \cr
-}}
+\item{n}{For discrete scales: the number of colors to use, or a color name
+to anchor a monochromatic gradient. When \code{gradient = FALSE} and \code{n} is
+omitted, the number of colors is inferred automatically from the levels of
+the mapped variable. For \code{gradient = TRUE}, \code{n} selects the anchor color
+and is required.}
 
 \item{gradient}{Controls which color path is used:
 \itemize{
@@ -90,7 +79,12 @@ A drop-in ggplot2 color/line scale powered by \code{\link[=peripal]{peripal()}}.
 \examples{
 library(ggplot2)
 
-# Discrete color — 3 groups
+# Discrete color — n inferred automatically from the mapped variable
+ggplot(mpg, aes(x = displ, y = hwy, color = drv)) +
+  geom_point() +
+  scale_color_peripal()
+
+# Discrete color — n supplied explicitly
 ggplot(mpg, aes(x = displ, y = hwy, color = drv)) +
   geom_point() +
   scale_color_peripal(3)

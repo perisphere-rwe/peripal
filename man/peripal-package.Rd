@@ -7,6 +7,14 @@
 \description{
 Provides a curated color palette centered on the Perisphere brand colors (teal, light blue, dark blue) with a warm-to-cool spectrum designed for use in 'ggplot2' visualizations. Includes discrete palette sampling with a midpoint-outward priority strategy, monochromatic gradient ramps, named two- and three-stop gradient presets, and drop-in scale wrappers (scale_fill_peripal() and scale_color_peripal()).
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/perisphere-rwe/peripal}
+  \item Report bugs at \url{https://github.com/perisphere-rwe/peripal/issues}
+}
+
+}
 \author{
 \strong{Maintainer}: Brandon Bellows \email{brandon.bellows@example.com}
 

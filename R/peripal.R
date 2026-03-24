@@ -238,6 +238,11 @@ peripal <- function(n,
 #' [ggplot2::scale_fill_gradient2()] for three-stop gradients.
 #'
 #' @inheritParams peripal
+#' @param n For discrete scales: the number of colors to use, or a color name
+#'   to anchor a monochromatic gradient. When `gradient = FALSE` and `n` is
+#'   omitted, the number of colors is inferred automatically from the levels of
+#'   the mapped variable. For `gradient = TRUE`, `n` selects the anchor color
+#'   and is required.
 #' @param midpoint Numeric midpoint for [ggplot2::scale_fill_gradient2()].
 #'   Required when using a three-stop gradient (`gradient = TRUE` or a
 #'   three-stop preset). Set to a meaningful center value in your data,
@@ -254,7 +259,12 @@ peripal <- function(n,
 #' @examples
 #' library(ggplot2)
 #'
-#' # Discrete fill — 3 groups
+#' # Discrete fill — n inferred automatically from the mapped variable
+#' ggplot(mpg, aes(x = drv, fill = drv)) +
+#'   geom_bar() +
+#'   scale_fill_peripal()
+#'
+#' # Discrete fill — n supplied explicitly
 #' ggplot(mpg, aes(x = drv, fill = drv)) +
 #'   geom_bar() +
 #'   scale_fill_peripal(3)
@@ -271,7 +281,7 @@ peripal <- function(n,
 #'     gradient  = "warm_cool",
 #'     midpoint  = median(faithfuld$density)
 #'   )
-scale_fill_peripal <- function(n,
+scale_fill_peripal <- function(n              = NULL,
                                gradient       = FALSE,
                                midpoint       = NULL,
                                palette        = NULL,
@@ -279,6 +289,21 @@ scale_fill_peripal <- function(n,
                                gradient_dark  = 0.30,
                                direction      = 1,
                                ...) {
+  if (!direction %in% c(1, -1)) stop("direction must be 1 or -1.")
+
+  if (isFALSE(gradient)) {
+    if (is.null(n)) {
+      pal_fn <- function(n_levels) {
+        pal <- peripal(n_levels, palette = palette, gradient = FALSE)
+        if (direction == -1) rev(pal) else pal
+      }
+      return(ggplot2::discrete_scale(aesthetics = "fill", palette = pal_fn, ...))
+    }
+    pal <- peripal(n, palette = palette, gradient = FALSE)
+    if (direction == -1) pal <- rev(pal)
+    return(ggplot2::scale_fill_manual(values = pal, ...))
+  }
+
   pal <- peripal(
     n,
     palette        = palette,
@@ -286,13 +311,9 @@ scale_fill_peripal <- function(n,
     gradient_light = gradient_light,
     gradient_dark  = gradient_dark
   )
-
-  if (!direction %in% c(1, -1)) stop("direction must be 1 or -1.")
   if (direction == -1) pal <- rev(pal)
 
-  if (isFALSE(gradient)) {
-    ggplot2::scale_fill_manual(values = pal, ...)
-  } else if (length(pal) == 2) {
+  if (length(pal) == 2) {
     ggplot2::scale_fill_gradient(low = pal[1], high = pal[2], ...)
   } else {
     if (is.null(midpoint)) {
@@ -331,7 +352,12 @@ scale_fill_peripal <- function(n,
 #' @examples
 #' library(ggplot2)
 #'
-#' # Discrete color — 3 groups
+#' # Discrete color — n inferred automatically from the mapped variable
+#' ggplot(mpg, aes(x = displ, y = hwy, color = drv)) +
+#'   geom_point() +
+#'   scale_color_peripal()
+#'
+#' # Discrete color — n supplied explicitly
 #' ggplot(mpg, aes(x = displ, y = hwy, color = drv)) +
 #'   geom_point() +
 #'   scale_color_peripal(3)
@@ -340,7 +366,7 @@ scale_fill_peripal <- function(n,
 #' ggplot(faithfuld, aes(waiting, eruptions, color = density)) +
 #'   geom_point() +
 #'   scale_color_peripal(gradient = "teal_purple")
-scale_color_peripal <- function(n,
+scale_color_peripal <- function(n              = NULL,
                                 gradient       = FALSE,
                                 midpoint       = NULL,
                                 palette        = NULL,
@@ -348,6 +374,21 @@ scale_color_peripal <- function(n,
                                 gradient_dark  = 0.30,
                                 direction      = 1,
                                 ...) {
+  if (!direction %in% c(1, -1)) stop("direction must be 1 or -1.")
+
+  if (isFALSE(gradient)) {
+    if (is.null(n)) {
+      pal_fn <- function(n_levels) {
+        pal <- peripal(n_levels, palette = palette, gradient = FALSE)
+        if (direction == -1) rev(pal) else pal
+      }
+      return(ggplot2::discrete_scale(aesthetics = "colour", palette = pal_fn, ...))
+    }
+    pal <- peripal(n, palette = palette, gradient = FALSE)
+    if (direction == -1) pal <- rev(pal)
+    return(ggplot2::scale_color_manual(values = pal, ...))
+  }
+
   pal <- peripal(
     n,
     palette        = palette,
@@ -355,13 +396,9 @@ scale_color_peripal <- function(n,
     gradient_light = gradient_light,
     gradient_dark  = gradient_dark
   )
-
-  if (!direction %in% c(1, -1)) stop("direction must be 1 or -1.")
   if (direction == -1) pal <- rev(pal)
 
-  if (isFALSE(gradient)) {
-    ggplot2::scale_color_manual(values = pal, ...)
-  } else if (length(pal) == 2) {
+  if (length(pal) == 2) {
     ggplot2::scale_color_gradient(low = pal[1], high = pal[2], ...)
   } else {
     if (is.null(midpoint)) {
