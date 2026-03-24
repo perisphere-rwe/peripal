@@ -1,0 +1,21 @@
+Package: peripal
+Title: Perisphere Color Palette Suite for ggplot2
+Version: 0.1.0
+Authors@R:
+    person("Brandon", "Bellows", role = c("aut", "cre"),
+           email = "brandon.bellows@example.com")
+Description: Provides a curated color palette centered on the Perisphere brand
+    colors (teal, light blue, dark blue) with a warm-to-cool spectrum designed
+    for use in 'ggplot2' visualizations. Includes discrete palette sampling with
+    a midpoint-outward priority strategy, monochromatic gradient ramps, named
+    two- and three-stop gradient presets, and drop-in scale wrappers
+    (scale_fill_peripal() and scale_color_peripal()).
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Imports:
+    ggplot2
+Suggests:
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
